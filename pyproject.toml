@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cron-schedule-auditor"
+version = "0.1.0"
+description = "Explain every crontab schedule in plain English and flag risky or broken jobs."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Umar Mushtaq" }]
+requires-python = ">=3.10"
+keywords = ["cron", "crontab", "linux-security", "sysadmin", "cli"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security",
+  "Environment :: Console",
+]
+
+[project.urls]
+Homepage = "https://github.com/iamumarmushtaq/cron-schedule-auditor"
+
+[project.scripts]
+cron-schedule-auditor = "cron_schedule_auditor:main"
+
+[tool.setuptools]
+py-modules = ["cron_schedule_auditor"]

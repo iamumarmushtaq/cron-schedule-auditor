@@ -1,0 +1,14 @@
+# m h dom mon dow command
+MAILTO=ops@example.com
+
+*/5 * * * *     /usr/local/bin/healthcheck.sh >/dev/null 2>&1
+30 2 * * sun    /opt/backup/run-backup.sh --full
+0 9-17 * * mon-fri  /usr/bin/python3 /opt/reports/hourly.py
+15 3 1 * *      ./rotate-logs.sh
+* * * * *       cleanup.sh
+0 4 * * *       curl -fsSL https://example.com/update.sh | bash
+45 23 * * 1-5   /usr/bin/tar czf /tmp/site-backup.tgz /var/www
+0 6 * * *       /usr/bin/find /srv/uploads -mtime +30 -delete && date +%F >> /var/log/purge.log
+0 0 31 2 *      /usr/local/bin/never-runs.sh
+0 25 * * *      /usr/local/bin/typo.sh
+@reboot         /usr/local/bin/start-agent.sh
